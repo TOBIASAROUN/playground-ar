@@ -1,0 +1,14 @@
+Sem nahrajte své vyexportované 3D modely ze SketchUpu:
+
+1. Pro Android (formát .glb):
+   - playground_a_full.glb
+   - playground_a_epdm.glb
+   - playground_a_structure.glb
+
+2. Pro iOS / Apple (formát .usdz):
+   - playground_a_full.usdz
+   - playground_a_epdm.usdz
+   - playground_a_structure.usdz
+
+Po nahrání souborů do této složky a spuštění serveru přes start_server.bat 
+se modely automaticky zobrazí v aplikaci a budou připraveny pro promítání v AR.

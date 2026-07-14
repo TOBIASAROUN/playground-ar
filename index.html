@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Playground AR – Zaměřování Hřišť</title>
+    
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Import Google <model-viewer> web component -->
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="bg-blur"></div>
+    <div class="bg-blur-secondary"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">📐</span>
+                <h1>Playground <span class="accent">AR</span></h1>
+            </div>
+            <p class="subtitle">Zaměřování EPDM povrchů a herních prvků</p>
+        </header>
+
+        <!-- Main Layout Split -->
+        <main class="main-content">
+            <!-- 3D / AR Viewer Card -->
+            <section class="viewer-card">
+                <div class="viewer-container">
+                    <!-- Google Model Viewer -->
+                    <!-- We start with demo models, user can replace paths -->
+                    <model-viewer 
+                        id="ar-viewer"
+                        src="models/demo_full.glb" 
+                        ios-src="models/demo_full.usdz" 
+                        ar 
+                        ar-modes="quick-look scene-viewer webxr" 
+                        camera-controls 
+                        touch-action="pan-y"
+                        tone-mapping="neutral" 
+                        shadow-intensity="1.5"
+                        shadow-softness="0.8"
+                        alt="3D model dětského hřiště">
+                        
+                        <!-- Custom AR Launch Button -->
+                        <button slot="ar-button" id="custom-ar-button">
+                            <span class="ar-icon">📱</span> Spustit AR Zaměření (1:1)
+                        </button>
+
+                        <div id="ar-prompt">
+                            <img src="https://modelviewer.dev/shared/assets/hand.png" alt="Pohybujte telefonem">
+                            <span>Skenujte zem pohybem telefonu</span>
+                        </div>
+                    </model-viewer>
+                </div>
+
+                <!-- Layer / Tab Selector -->
+                <div class="layer-control">
+                    <h3>Zobrazit vrstvu pro zaměření:</h3>
+                    <div class="tabs">
+                        <button class="tab-btn active" data-layer="full">
+                            <span class="tab-icon">🎡</span> Kompletní
+                        </button>
+                        <button class="tab-btn" data-layer="epdm">
+                            <span class="tab-icon">🎨</span> Pouze EPDM
+                        </button>
+                        <button class="tab-btn" data-layer="structure">
+                            <span class="tab-icon">🏗️</span> Konstrukce
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sidebar Info & Controls -->
+            <section class="sidebar-card">
+                <!-- Project Selector -->
+                <div class="info-group">
+                    <label for="project-select">Aktivní projekt:</label>
+                    <div class="select-wrapper">
+                        <select id="project-select">
+                            <option value="playground_a">Dětské hřiště "Parková"</option>
+                            <option value="playground_b">Hřiště "Školní" (EPDM grafika)</option>
+                            <option value="playground_custom">Vlastní projekt (Nahrajte soubor...)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Local File Loader (For testing/offline use) -->
+                <div class="info-group hidden" id="custom-file-group">
+                    <label>Nahrát vlastní GLB a USDZ ze zařízení:</label>
+                    <div class="file-inputs">
+                        <div class="file-input-wrapper">
+                            <span>Pro Android (.glb):</span>
+                            <input type="file" id="glb-file-input" accept=".glb">
+                        </div>
+                        <div class="file-input-wrapper">
+                            <span>Pro iOS (.usdz):</span>
+                            <input type="file" id="usdz-file-input" accept=".usdz">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step Guide -->
+                <div class="info-group">
+                    <h3>Jak zaměřit hřiště v terénu:</h3>
+                    <ol class="step-list">
+                        <li>
+                            <span class="step-num">1</span>
+                            <p>Vyberte správnou vrstvu (např. <strong>Pouze EPDM</strong> pro kreslení čar).</p>
+                        </li>
+                        <li>
+                            <span class="step-num">2</span>
+                            <p>Klepněte na tlačítko <strong>Spustit AR Zaměření</strong>.</p>
+                        </li>
+                        <li>
+                            <span class="step-num">3</span>
+                            <p>Namiřte kameru na zemi a pomalu s ní kružte, dokud systém nezachytí rovinu.</p>
+                        </li>
+                        <li>
+                            <span class="step-num">4</span>
+                            <p>Posuňte a natočte model tak, aby lícoval s vašimi fyzickými referenčními kolíky na staveništi (měřítko 1:1 je automaticky zamčeno).</p>
+                        </li>
+                    </ol>
+                </div>
+
+                <!-- Desktop QR Code Panel -->
+                <div class="desktop-only" id="qr-panel">
+                    <h3>Otevřít v mobilu / tabletu:</h3>
+                    <p class="qr-text">Naskenujte tento kód mobilem pro spuštění AR přímo na staveništi:</p>
+                    <div class="qr-container">
+                        <img id="qr-image" src="" alt="QR kód pro mobilní zařízení">
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer-info">
+            <p>&copy; 2026 Playground AR. Vyvinuto pro montážní čety EPDM povrchů.</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
